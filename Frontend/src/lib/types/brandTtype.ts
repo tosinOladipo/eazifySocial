@@ -17,11 +17,10 @@ export type BrandInfoType = {
 }
 
 export type BrandType = {
-    brandId?:string;
+    id?:string;
     userId?:string;
-    brandName: string;
-    brandInfo:BrandInfoType;
-    brandKit:BrandKitType;
-    brandImgUrls?:string[];
+    brandInfo?:BrandInfoType;
+    brandKit?:BrandKitType;
+    brandImgUrl?:string[];
     zernioId?:string;
 }

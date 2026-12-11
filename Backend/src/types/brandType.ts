@@ -8,6 +8,13 @@ export type BrandKitType = {
     secondaryColor?:string;
 }
 
+export type BrandKitFontColorType = {
+    primaryFont?:string;
+    secondaryFont?:string;
+    primaryColor?:string;
+    secondaryColor?:string;
+}
+
 export type BrandInfoType = {
     brandName: string;
     website?: string;

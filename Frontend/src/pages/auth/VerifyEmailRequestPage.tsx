@@ -1,7 +1,14 @@
 import { MdMarkEmailRead } from "react-icons/md";
 import Button from "../../components/form/Button";
+import { useNavigate } from "react-router-dom";
 
 const VerifyEmailRequestPage = () => {
+  const navigate = useNavigate();
+
+  const backToLogin = () => {
+    navigate("/auth/sign-in");
+  };
+
   return (
     <section className="flex flex-col w-full justify-center items-center gap-4">
       <MdMarkEmailRead className="w-25 h-25" />
@@ -15,6 +22,7 @@ const VerifyEmailRequestPage = () => {
         </p>
       </div>
       <Button
+        onClick={backToLogin}
         label="Back to Login"
         type="button"
         className="border-1 border-slate-600 rounded-full w-full"

@@ -6,7 +6,7 @@ type InputProps = {
   id?: string;
   name?: string;
   placeholder?: string;
-  type: "text" | "email" | "password";
+  type: "text" | "email" | "password" | "color";
   registration: UseFormRegisterReturn;
   value?: string;
   className?: string;

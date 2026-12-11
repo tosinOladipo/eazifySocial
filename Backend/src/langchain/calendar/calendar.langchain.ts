@@ -30,12 +30,12 @@ const chain = calendarPrompt.pipe(structuredModel);
 // Supply custom input variables
 export default async function calendarLangchain (calendarInput: CalendarRequestType) {
   const input = {
-    website: calendarInput.brandInfo.website,
-    brandName: calendarInput.brandInfo.brandName,
-    description: calendarInput.brandInfo.description,
-    targetAudience: calendarInput.brandInfo.targetAudience,
-    productServices: calendarInput.brandInfo.productServices,
-    industry: calendarInput.brandInfo.industry,
+    website: calendarInput.brandInfo.website || "",
+    brandName: calendarInput.brandInfo.brandName || "",
+    description: calendarInput.brandInfo.description || "",
+    targetAudience: calendarInput.brandInfo.targetAudience || "",
+    productServices: calendarInput.brandInfo.productServices || "",
+    industry: calendarInput.brandInfo.industry || "",
     country: calendarInput.brandInfo.country,
 
     tone: calendarInput.calendarInfo.tone,

@@ -15,6 +15,25 @@ return data;
 };
 
 
+//Get Zernio Profile 
+export const getZernioProfileService = async (username: string) => {
+
+ const { data } = await zernio.profiles.listProfiles();
+
+const profile = data.profiles?.find(
+  (profile: any) => profile.name === username
+);
+
+if (!profile) {
+  throw new Error("Zernio profile not found");
+}
+
+return profile;
+};
+
+
+
+//Delete zernio profile
 export const deleteZernioProfileService = async (profileId: string) => {
     const { data } = await zernio.profiles.deleteProfile({
     path: {

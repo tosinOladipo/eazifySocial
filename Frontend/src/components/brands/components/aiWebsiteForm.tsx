@@ -1,17 +1,18 @@
 import { useForm } from "react-hook-form";
-import IconInput from "../form/IconInputField";
+import IconInput from "../../form/IconInputField";
 import {
   aiWebsiteSchema,
   type aiWebsiteSchemaFormData,
-} from "../../lib/schemas/brand.schema";
+} from "../../../lib/schemas/brand.schema";
 import { PiGlobeHemisphereEastBold } from "react-icons/pi";
-import Button from "../form/Button";
-import { useGenerateBrandApiMutation } from "../../lib/redux/api-slices/brand.apislice";
-import { setBrandInfo } from "../../lib/redux/slices/brand.slice";
+import Button from "../../form/Button";
+import { useGenerateBrandApiMutation } from "../../../lib/redux/api-slices/brand.apislice";
+import { setBrandInfo } from "../../../lib/redux/slices/brand.slice";
 import { useDispatch } from "react-redux";
-import { setBrandProgress } from "../../lib/redux/slices/progress.slice";
+import { useNavigate } from "react-router-dom";
 
 const aiWebsiteForm = () => {
+  const navigate = useNavigate();
   const [generateBrandApi, { isLoading }] = useGenerateBrandApiMutation();
   const dispatch = useDispatch();
 
@@ -49,7 +50,7 @@ const aiWebsiteForm = () => {
       console.log(res.brandInfo);
       if (res) {
         dispatch(setBrandInfo(res.brandInfo.brand));
-        dispatch(setBrandProgress());
+        navigate("/brands/create-brand-manually");
       }
     } catch (error) {
       setError("root", {

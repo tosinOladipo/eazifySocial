@@ -26,6 +26,15 @@ export const authApiSlice = apiSlice.injectEndpoints({
         method: "POST",
       }),
     }),
+
+    updateUserZernioProfileApi: builder.mutation({
+      query: (data) => ({
+        url: `${AUTH_URL}/add-zernio-id`,
+        method: "PUT",
+        body: data,
+      }),
+      invalidatesTags: ["User"],
+    }),
   }),
 });
 
@@ -33,4 +42,5 @@ export const {
   useRegisterApiMutation,
   useLoginMutation,
   useLogoutApiMutation,
+  useUpdateUserZernioProfileApiMutation,
 } = authApiSlice;

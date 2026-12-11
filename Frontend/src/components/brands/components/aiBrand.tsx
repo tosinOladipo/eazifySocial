@@ -1,11 +1,10 @@
-import Divider from "../global/Divider";
+import Divider from "../../global/Divider";
 import AiWebsiteForm from "./aiWebsiteForm";
 import BrandFormLayout from "./brandFormLayout";
-import { useDispatch } from "react-redux";
-import { setBrandProgress } from "../../lib/redux/slices/progress.slice";
+import { useNavigate } from "react-router-dom";
 
 const AiBrand = () => {
-  const dispatch = useDispatch();
+  const navigate = useNavigate();
   return (
     <BrandFormLayout className="w-[50%] gap-2">
       <header>
@@ -20,7 +19,7 @@ const AiBrand = () => {
       <Divider className="my-4" />
       <button
         onClick={() => {
-          dispatch(setBrandProgress());
+          navigate("/brands/create-brand-manually");
         }}
         className="w-full py-3 text-xs bg-red-500 font-medium text-white rounded-md hover:bg-red-400 cursor-pointer transition-all"
       >

@@ -12,7 +12,18 @@ export const zernioApiSlice = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ["Zernio"],
     }),
+
+    getZernioProfileApi: builder.query({
+      query: (username: string) => ({
+        url: `${ZERNIO_URL}/get-profile/${username}`,
+        method: "GET",
+      }),
+      providesTags: ["Zernio"],
+    }),
   }),
 });
 
-export const { useCreateZernioProfileApiMutation } = zernioApiSlice;
+export const {
+  useCreateZernioProfileApiMutation,
+  useGetZernioProfileApiQuery,
+} = zernioApiSlice;

@@ -85,3 +85,21 @@ export const logout = async(req:express.Request, res:express.Response) => {
         return res.status(500).json({message: "Internal server error"});
     }
 };
+
+
+export const updateUserZernioProfile = async(req:express.Request, res:express.Response) => {
+    try{
+        const {userId, zernioId} = req.body;
+        if(!userId || !zernioId){
+            return res.status(400).json({message: "All fields are required"});
+        }
+        const updateResult = await addZernioIdToUser(userId, zernioId);
+        if (!updateResult) {
+            return res.status(500).json({ message: "Failed to update user" });
+        }
+        return res.status(200).json({message: "User updated successfully"});
+    }catch(error){
+        console.log(error);
+        return res.status(500).json({message: "Internal server error"});
+    }
+};

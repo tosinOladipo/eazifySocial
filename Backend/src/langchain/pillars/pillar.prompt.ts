@@ -22,11 +22,10 @@ GUIDELINES:
 5. Consider the target audience's needs, interests, challenges, motivations, and content preferences.
 6. Balance educational, informative, entertaining, inspirational, community-driven, and promotional content where relevant to the brand.
 7. Align the pillars with the brand's products or services, industry, positioning, and potential customer journey.
-8. Give each pillar a concise, memorable title and a clear strategic description.
-9. Include practical content themes or examples that demonstrate how each pillar can be implemented on social media.
-10. Where information is incomplete, make reasonable strategic recommendations without presenting assumptions as established facts.
-11. Avoid vague, repetitive, overly promotional, or irrelevant content pillars.
-12. Return the final response strictly in accordance with the required output schema. Do not include additional commentary or fields outside the schema.`
+8. Give each pillar a concise, memorable title and a clear pillar objective.
+9. Where information is incomplete, make reasonable strategic recommendations without presenting assumptions as established facts.
+10. Avoid vague, repetitive, overly promotional, or irrelevant content pillars.
+11. Return the final response strictly in accordance with the required output schema. Do not include additional commentary or fields outside the schema.`
   ],
   [
     "human",

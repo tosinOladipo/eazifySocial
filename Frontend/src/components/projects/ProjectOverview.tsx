@@ -2,17 +2,20 @@ import ProjectOverviewCard from "./ProjectOverviewCard";
 import { FaCalendarCheck } from "react-icons/fa6";
 import { VscFileMediaCompact } from "react-icons/vsc";
 import { HiMiniMegaphone } from "react-icons/hi2";
+import { Link } from "react-router-dom";
 
 const ProjectOverview = () => {
   return (
     <div className="w-full grid grid-cols-12 gap-4">
       <div className="col-span-10 grid grid-cols-3 gap-4">
-        <ProjectOverviewCard
-          bgcolor="bg-fuchsia-500"
-          shadowColor="shadow-fuchsia-300"
-          icon={<FaCalendarCheck size={20} color="white" />}
-          projectTitle="Calendar"
-        />
+        <Link to="/projects/content" className="cursor-pointer">
+          <ProjectOverviewCard
+            bgcolor="bg-fuchsia-500"
+            shadowColor="shadow-fuchsia-300"
+            icon={<FaCalendarCheck size={20} color="white" />}
+            projectTitle="Content"
+          />
+        </Link>
         <ProjectOverviewCard
           bgcolor="bg-blue-500"
           shadowColor="shadow-blue-300"

@@ -101,10 +101,5 @@ export const addZernioIdToUser = async (userId: string, zernioId: string) => {
     const updateZernio = await db.update(users).set({
       zernioId
     }).where(eq(users.id, userId)).returning();
-
-    if(updateZernio.length === 0){
-        await deleteZernioProfileService(zernioId);
-        throw new Error("Failed to update Zernio id to user");
-    }
     return updateZernio;
 };

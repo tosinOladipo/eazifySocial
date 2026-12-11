@@ -34,15 +34,17 @@ export const pillars = pgTable("pillars", {
 
 
 //Query Functions
-export const getPillarByBrandId = (brandId: string) => {
-    return db.select().from(pillars).where(eq(pillars.brandId, brandId));
+export const getPillarByBrandId = async (brandId: string) => {
+    const pillar = await db.select().from(pillars).where(eq(pillars.brandId, brandId));
+    return pillar[0]
 };
 
-export const createPillar = (brandId: string, pillarInfo: PillarInfoType[]) => {
-    return db.insert(pillars).values({
+export const createPillar = async (brandId: string, pillarInfo: PillarInfoType[]) => {
+    const [pillar] = await db.insert(pillars).values({
         brandId,
         pillarInfo,
-    });
+    }).returning();
+    return pillar
 };
 
 

@@ -106,7 +106,7 @@ const SignInPage = () => {
         />
 
         <p className="text-xs text-center col-span-1">
-          Don't have an account? <Link to="/signup">Sign Up</Link>
+          Don't have an account? <Link to="/auth/sign-up">Sign Up</Link>
         </p>
       </form>
     </section>

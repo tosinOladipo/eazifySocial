@@ -11,34 +11,14 @@ import { drizzle } from 'drizzle-orm/node-postgres';
 import { eq } from "drizzle-orm";
 import { users } from "./auth.schema";
 import { brands } from "./brand.schema";
+import { calendarContentType } from "../types/calendarType";
 
 const db = drizzle(process.env.DATABASE_URL!);
 
-
-
-
-type CalendarContentType = {
-  id: string;
-    date: string;
-    day: string;
-    contentFormat:string;
-    contentPillar: string;
-    headlineCopy: string;
-    bodyText: string;
-    carouselSlides: {
-        carouselHeadline: string;
-        carouselBodyText: string;
-    }[];
-    reelScenes: {
-        visual: string;
-        textOnScreen: string;
-    }[];
-    caption: string;
-    callToAction: string;
-    hashtags: string;
+export type projectType = {
+  projectName: string;
+  projectType: string;
 };
-
-
 
 //Projects Table
 export const projects = pgTable("projects", {
@@ -46,47 +26,29 @@ export const projects = pgTable("projects", {
     brandId: uuid("brandId")
     .references(() => brands.id)
     .notNull(),
-    projectName: varchar("projectName", { length: 255 }).notNull(),
-    projectType: varchar("projectType", { length: 255 }).notNull(),
-    generatedCalendar: jsonb("generatedCalendar").$type<CalendarContentType[]>(),
+    projectDetails: jsonb("projectDetails").$type<projectType>(),
+    generatedCalendar: jsonb("generatedCalendar").$type<calendarContentType[]>(),
     createdAt: timestamp("created_at").defaultNow().notNull(),
     updatedAt: timestamp("updated_at").defaultNow().notNull(),
 })
 
 
-export const createProject = (brandId: string, projectName: string, projectType: string, generatedCalendar: CalendarContentType[]) => {
-    return db.insert(projects).values({
+export const createCalenderProject = async (brandId: string, projectDetails: projectType, generatedCalendar: calendarContentType[]) => {
+    const calendarProject = await db.insert(projects).values({
         brandId,
-        projectName,
-        projectType,
+        projectDetails,
         generatedCalendar,
     });
+    return calendarProject;
 };
 
-export const getAllProjects = () => {
-    return db.select().from(projects);
+export const getAllProjects = async () => {
+     const project = await db.select().from(projects);
+     return project;
 };
 
-export const getProjectById = (id: string) => {
-    return db.select().from(projects).where(eq(projects.id, id));
+export const getBrandProjects = async (brandId: string) => {
+    const project = await db.select().from(projects).where(eq(projects.brandId, brandId));
+    return project;
 };
 
-export const getProjectByBrandId = (brandId: string) => {
-    return db.select().from(projects).where(eq(projects.brandId, brandId));
-};
-
-export const updateProjectNameById = (id: string, projectName: string) => {
-    return db.update(projects).set({
-        projectName,
-    }).where(eq(projects.id, id));
-};
-
-export const updateProjectGeneratedCalenderById = (id: string, generatedCalendar: CalendarContentType[]) => {
-    return db.update(projects).set({
-        generatedCalendar,
-    }).where(eq(projects.id, id));
-};
-
-export const deleteProjectById = (id: string) => {
-    return db.delete(projects).where(eq(projects.id, id));
-};

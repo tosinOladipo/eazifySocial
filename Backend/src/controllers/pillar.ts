@@ -4,11 +4,11 @@ import { createPillar, getPillarByBrandId, updatePillarByBrandId } from '../db/p
 export const getUserPillarByBrandId = async (req: express.Request, res: express.Response) => {
     try {
         const brandId = req.params.brandId as string;
-        const brands = await getPillarByBrandId(brandId);
-        if (!brands) {
-            return res.status(404).json({message: "Brands not found"});
+        const pillars = await getPillarByBrandId(brandId);
+        if (!pillars) {
+            return res.status(404).json({message: "Pillars not found"});
         }
-        return res.status(200).json({message: "Brands fetched successfully", brands});
+        return res.status(200).json({message: "Pillars fetched successfully", pillars});
     } catch (error) {
         console.log(error);
         return res.status(500).json({message: "Internal server error"});

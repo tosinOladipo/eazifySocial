@@ -12,18 +12,12 @@ type PostType = {
   username: string;
 };
 
-const TopPerforminTableRow = ({
-  post,
-  key,
-}: {
-  post: PostType;
-  key: number;
-}) => {
+const TopPerforminTableRow = ({ post }: { post: PostType }) => {
   const bgcolor = getPostTypeColor(post.postType);
 
   return (
     <tr
-      key={key}
+      key={post.caption}
       className="border-b border-gray-200 odd:bg-white even:bg-gray-100 text-xs"
     >
       <td className="px-4 py-2 font-medium text-gray-900">

@@ -59,7 +59,7 @@ const SignUpPage = () => {
     try {
       const res = await registerApi(result.data).unwrap();
       if (res) {
-        navigate("/auth/sign-in");
+        navigate("/auth/verify-email-request");
       }
     } catch {
       setError("root", {
@@ -160,7 +160,7 @@ const SignUpPage = () => {
         />
 
         <p className="text-xs text-center col-span-1 md:col-span-2">
-          Already have an account? <Link to="/login">Login</Link>
+          Already have an account? <Link to="/auth/sign-in">Login</Link>
         </p>
       </form>
     </section>

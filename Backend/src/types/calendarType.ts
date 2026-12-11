@@ -31,3 +31,39 @@ export type CalendarRequestType = {
     copySettings: CopySettingsType;
     contentPillars: PillarType[];
 }
+
+
+
+export type carouselContentType = {
+    carouselHeadline: string;
+ carouselBodyText: string;
+}
+
+export type slideType = {
+    slide: carouselContentType;
+}
+
+export type reelContentType = {
+   visual: string
+  textOnScreen: string
+}
+
+export type sceneType = {
+    scene: reelContentType
+}
+
+export type calendarContentType = {
+    id: string;
+ date:string;
+  day: string;
+  contentFormat: string;
+  contentPillar: string;
+  headlineCopy: string;
+  bodyText: string;
+  carouselSlides: slideType[];
+  reelScenes: sceneType[];
+  caption: string; 
+  callToAction: string;
+  hashtags: string [];
+  approved: boolean;
+}

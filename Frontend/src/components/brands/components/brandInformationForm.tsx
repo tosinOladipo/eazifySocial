@@ -1,32 +1,27 @@
 import { useForm } from "react-hook-form";
+
+import { useSelector } from "react-redux";
+
+import type { RootState } from "../../../lib/redux/store";
+import { useBrandHook } from "../../../lib/hooks/brand";
 import {
   brandInfoSchema,
   type brandInfoSchemaFormData,
-} from "../../lib/schemas/brand.schema";
-import TextAreaField from "../form/textAreaField";
-import InputField from "../form/InputField";
-import { useSelector } from "react-redux";
-import type { RootState } from "../../lib/redux/store";
-import { useDispatch } from "react-redux";
-import { setBrandProgress } from "../../lib/redux/slices/progress.slice";
-import { setBrandInfo } from "../../lib/redux/slices/brand.slice";
-import Button from "../form/Button";
-import { useZernioHook } from "../../lib/hooks/zernio";
+} from "../../../lib/schemas/brand.schema";
+import InputFieldHidden from "../../form/InputFieldHidden";
+import InputField from "../../form/InputField";
+import TextAreaField from "../../form/textAreaField";
+import Button from "../../form/Button";
 
-const brandInfoForm = () => {
-  const brandInfo = useSelector((state: RootState) => state.brand.brandInfo);
-  const dispatch = useDispatch();
+const BrandInformationForm = () => {
+  const brandInfo = useSelector(
+    (state: RootState) => state.brand.brand.brandInfo,
+  );
+
+  const { updateBrand, loading: bLoading } = useBrandHook();
+  const { zernioId } = useSelector((state: RootState) => state.zernio);
 
   const { user } = useSelector((state: RootState) => state.auth);
-
-  const {
-    createZernioProfile,
-    loading: zLoading,
-    success,
-    error,
-  } = useZernioHook();
-
-  console.log(user?.id, user?.email, user?.zernioId);
 
   const {
     register,
@@ -43,7 +38,7 @@ const brandInfoForm = () => {
       productServices: brandInfo?.productServices || "",
       industry: brandInfo?.industry || "",
       country: brandInfo?.country || "",
-      zernioId: user?.zernioId || "",
+      zernioId: zernioId?.zernioId || "",
     },
   });
 
@@ -71,18 +66,32 @@ const brandInfoForm = () => {
       });
       return;
     }
-
-    if (!user?.zernioId) {
-      console.log(user.email, user.id);
-      const res = await createZernioProfile(user.email, user.id);
-      console.log(user.email, user.id);
-    }
+    // Update brand from Hook
+    await updateBrand(result.data);
   };
 
   return (
     <form onSubmit={handleSubmit(submitBrand)} className="flex flex-col gap-2">
-      {zLoading && <p>...creating Zernio profile</p>}
+      {bLoading && <p>...creating brand</p>}
       <section className="grid grid-cols-2 gap-3">
+        <InputFieldHidden
+          className="col-span-1"
+          label="UserId"
+          id="userId"
+          type="text"
+          registration={register("userId")}
+          inputClassName="border border-blue-300"
+        />
+
+        <InputFieldHidden
+          className="col-span-1"
+          label="ZernioId"
+          id="zernioId"
+          type="text"
+          registration={register("zernioId")}
+          inputClassName="border border-blue-300"
+        />
+
         <InputField
           className="col-span-1"
           label="Brand Name"
@@ -189,11 +198,11 @@ const brandInfoForm = () => {
 
       <Button
         type="submit"
-        label={zLoading ? "Creating Brand..." : "Create Brand"}
+        label={bLoading ? "Updating..." : "Update Brand"}
         className="bg-blue-500 text-white col-span-4 h-8 mt-5"
       />
     </form>
   );
 };
 
-export default brandInfoForm;
+export default BrandInformationForm;

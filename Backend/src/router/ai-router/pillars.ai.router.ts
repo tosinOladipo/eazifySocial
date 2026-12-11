@@ -4,6 +4,6 @@ import {generatePillars} from '../../controllers/ai-controllers/generatePillars'
 
 
 export default (router: express.Router) => {
-    router.post('/ai/pillars', isAuthenticated, generatePillars);
+    router.post('/ai/pillars', generatePillars);
     return router;
 }

@@ -1,21 +1,31 @@
 import { useState } from "react";
-import { useCreateZernioProfileApiMutation } from "../redux/api-slices/zernio.apislice";
+import {
+  useCreateZernioProfileApiMutation,
+  useGetZernioProfileApiQuery,
+} from "../redux/api-slices/zernio.apislice";
+import { useDispatch } from "react-redux";
+import { setZernioId } from "../redux/slices/zernio.slice";
 
 export function useZernioHook() {
   const [loading, setLoading] = useState<boolean>(false);
-  const [success, setSuccess] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [zernioId, setZernioId] = useState<string | null>(null);
 
+  // All middleware are defined below
+  const dispatch = useDispatch();
   const [createZernioProfileApi] = useCreateZernioProfileApiMutation();
 
+  // create zernio profile
   const createZernioProfile = async (username: string) => {
     try {
       setLoading(true);
-      const res = await createZernioProfileApi(username).unwrap();
+      const res = await createZernioProfileApi({ username }).unwrap();
       setLoading(false);
-      setSuccess(res.message);
-      setZernioId(res.data.profile._id);
+      console.log(res);
+      if (res.data._id) {
+        dispatch(setZernioId(res.data._id));
+      } else {
+        setError("Failed to create zernio profile");
+      }
     } catch (err: any) {
       console.log(err);
       setError("Failed to create zernio profile");
@@ -23,11 +33,10 @@ export function useZernioHook() {
     }
   };
 
+  // Return statement
   return {
     createZernioProfile,
     loading,
-    success,
     error,
-    zernioId,
   };
 }

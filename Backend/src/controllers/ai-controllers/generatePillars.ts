@@ -8,7 +8,8 @@ export const generatePillars = async (req: express.Request, res: express.Respons
     try {
         const brandInfo = req.body as BrandInfoType;
        const pillars = await pillarLangchain(brandInfo)
-        return res.status(200).json({message: "Pillars generated successfully", pillars});
+       console.log(pillars)
+        return res.status(200).json({message: "Pillars generated successfully", result: pillars.result.pillars});
     } catch (error) {
         console.log(error);
         return res.status(500).json({message: "Internal server error"});

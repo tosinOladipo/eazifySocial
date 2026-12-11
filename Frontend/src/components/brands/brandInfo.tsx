@@ -1,5 +1,5 @@
-import BrandFormLayout from "./brandFormLayout";
-import BrandInfoForm from "./brandInfoForm";
+import BrandFormLayout from "./components/brandFormLayout";
+import BrandInfoForm from "./components/brandInfoForm";
 
 const BrandInfo = () => {
   return (

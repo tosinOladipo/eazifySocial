@@ -17,7 +17,10 @@ const DashboardPage = () => {
   return (
     <div className="grid grid-cols-8 gap-4 h-screen p-4">
       <section className="col-span-6">
-        <Header />
+        <Header
+          title="Welcome back, Tosin!"
+          description="Hope you're having a great day!"
+        />
         <div className="grid grid-cols-4 gap-4 mt-6">
           <SummaryCard
             title="Posts"

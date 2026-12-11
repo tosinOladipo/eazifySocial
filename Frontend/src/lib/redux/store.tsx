@@ -3,6 +3,9 @@ import { apiSlice } from "../redux/api-slices/apislice";
 import authReducer from "../redux/slices/auth.slice";
 import brandReducer from "../redux/slices/brand.slice";
 import progressReducer from "../redux/slices/progress.slice";
+import zernioReducer from "../redux/slices/zernio.slice";
+import pillarReducer from "../redux/slices/pillarSlice";
+import calendarReducer from "../redux/slices/calendar.slice";
 
 export const store = configureStore({
   reducer: {
@@ -10,6 +13,9 @@ export const store = configureStore({
     auth: authReducer,
     brand: brandReducer,
     progress: progressReducer,
+    zernio: zernioReducer,
+    pillar: pillarReducer,
+    calendar: calendarReducer,
   },
 
   middleware: (getDefaultMiddleware) =>

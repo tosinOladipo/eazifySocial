@@ -3,8 +3,8 @@ import { isAuthenticated } from '../middlewares';
 import { getUserPillarByBrandId, registerPillar, updatePillar } from '../controllers/pillar';
 
 export default (router: express.Router) => {
-    router.get('/brand/pillars/:brandId', isAuthenticated, getUserPillarByBrandId);
-    router.post('/brand/pillar/:brandId', isAuthenticated, registerPillar);
-    router.put('/brand/pillars/update/:brandId', isAuthenticated, updatePillar);
+    router.get('/pillars/brand/:brandId', getUserPillarByBrandId);
+    router.post('/pillars/brand/:brandId', registerPillar);
+    router.put('/pillars/brand/:brandId', updatePillar);
     return router;
 }

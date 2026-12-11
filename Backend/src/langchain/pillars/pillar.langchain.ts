@@ -35,7 +35,8 @@ export default async function pillarLangchain (brandInfo: BrandInfoType) {
     description: brandInfo.description,
     targetAudience: brandInfo.targetAudience,
     productServices: brandInfo.productServices,
-    brandCategory: brandInfo.industry,
+    industry: brandInfo.industry,
+    country: brandInfo.country,
   };
 
   const result = await chain.invoke(input);

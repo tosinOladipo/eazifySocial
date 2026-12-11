@@ -7,7 +7,15 @@ import { CalendarRequestType } from '../../types/calendarType';
 export const generateCalendar = async (req: express.Request, res: express.Response) => {
     try {
         const calendarInfo = req.body as CalendarRequestType;
-       const calendar = await calendarLangchain(calendarInfo)
+        if (
+            !calendarInfo?.brandInfo ||
+            !calendarInfo?.calendarInfo ||
+            !calendarInfo?.copySettings ||
+            !calendarInfo?.contentPillars?.length
+        ) {
+            return res.status(400).json({ message: "Missing required calendar fields" });
+        }
+        const calendar = await calendarLangchain(calendarInfo);
         return res.status(200).json({message: "Calendar generated successfully", calendar});
     } catch (error) {
         console.log(error);

@@ -5,7 +5,7 @@ import { generateContent } from '../../controllers/ai-controllers/generateEditCo
 
 
 export default (router: express.Router) => {
-    router.post('/ai/calendar', isAuthenticated, generateCalendar);
-    router.post('/ai/calendar/content', isAuthenticated, generateContent);
+    router.post('/ai/calendar', generateCalendar);
+    router.post('/ai/calendar/content', generateContent);
     return router;
 }

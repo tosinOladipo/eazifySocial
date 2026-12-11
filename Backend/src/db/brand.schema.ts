@@ -5,11 +5,13 @@ import {
   timestamp,
   jsonb,
   text,
+  boolean,
 } from "drizzle-orm/pg-core";
 import 'dotenv/config';
 import { drizzle } from 'drizzle-orm/node-postgres';
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { users } from "./auth.schema";
+import { BrandKitFontColorType } from "../types/brandType";
 
 const db = drizzle(process.env.DATABASE_URL!);
 
@@ -45,6 +47,7 @@ export const brands = pgTable("brands", {
     brandKit: jsonb("brandKit").$type<BrandKitType>(),
     brandImgUrls: text("brandImgUrl").array(),
     zernioId: varchar("zernioId", { length: 255 }),
+    default:boolean("default").default(false),
     createdAt: timestamp("created_at").defaultNow().notNull(),
     updatedAt: timestamp("updated_at").defaultNow().notNull(),
 })
@@ -70,17 +73,30 @@ export const createBrand = (userId: string, brandInfo: BrandInfoType, zernioId: 
     });
 };
 
-export const updateBrandInfoById = (id: string, brandInfo: BrandInfoType) => {
-    return db.update(brands).set({
+export const updateBrandInfoById = async (id: string, brandInfo: BrandInfoType) => {
+    const [updatedBrand] = await db.update(brands).set({
         brandInfo,
-    }).where(eq(brands.id, id));
+    }).where(eq(brands.id, id)).returning();
+
+    return updatedBrand;
 };
 
 
-export const updateBrandKitById = (id: string, brandKit: BrandKitType) => {
-    return db.update(brands).set({
-        brandKit,
-    }).where(eq(brands.id, id));
+export const updateBrandKitLogo = async (id: string, logoUrl: string) => {
+    const [updatedLogo] = await db.update(brands).set({
+        brandKit: sql`coalesce(${brands.brandKit}, '{}'::jsonb) || ${JSON.stringify({ logo: logoUrl })}::jsonb`,
+    }).where(eq(brands.id, id)).returning();
+
+    return updatedLogo;
+};
+
+
+export const updateBrandKitFontColor = async (id: string, brandKitFontColor: BrandKitFontColorType) => {
+    const [updatedBrandKit] = await db.update(brands).set({
+        brandKit: sql`coalesce(${brands.brandKit}, '{}'::jsonb) || ${JSON.stringify(brandKitFontColor)}::jsonb`,
+    }).where(eq(brands.id, id)).returning();
+
+    return updatedBrandKit;
 };
 
 
